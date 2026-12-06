@@ -45,6 +45,6 @@ tasks.test {
 spotless {
     java {
         target("src/*/java/**/*.java")
-        googleJavaFormat("1.37.0")
+        googleJavaFormat("2.0.0")
     }
 }
