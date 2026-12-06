@@ -1,5 +1,6 @@
 plugins {
     application
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 repositories {
@@ -39,4 +40,11 @@ tasks.jar {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+spotless {
+    java {
+        target("src/*/java/**/*.java")
+        googleJavaFormat("1.37.0")
+    }
 }
