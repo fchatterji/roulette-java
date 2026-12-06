@@ -25,4 +25,4 @@ Command-line French roulette game for one or more players. Java 21, Gradle 9 (wr
 - Keep the game's behaviour and French text unless asked; the payout rules are covered by `GainTest`.
 - Tests must never reach end of input or menu option 11: both call `System.exit` and would kill the test JVM.
 - Public repo: no secrets or personal data. Never commit `build/`, `.gradle/` or IDE files.
-- Default branch is `master`: commit on it and push. No force-push.
+- Default branch is `main`: commit on it and push. No force-push.
