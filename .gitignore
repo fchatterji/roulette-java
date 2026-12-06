@@ -1,47 +1,29 @@
-# Windows image file caches
-Thumbs.db
-ehthumbs.db
+# Gradle / Java
+.gradle/
+.kotlin/
+build/
+bin/
+out/
+*.class
+hs_err_pid*
 
-# Folder config file
-Desktop.ini
+# IDEs
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
 
-# Recycle Bin used on file shares
-$RECYCLE.BIN/
+# Env and other stacks
+.env
+.venv/
+node_modules/
+__pycache__/
+dist/
 
-# Windows Installer files
-*.cab
-*.msi
-*.msm
-*.msp
-
-# Windows shortcuts
-*.lnk
-
-# =========================
-# Operating System Files
-# =========================
-
-# OSX
-# =========================
-
+# Logs and OS junk
+*.log
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# Thumbnails
-._*
-
-# Files that might appear in the root of a volume
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-
-# Directories potentially created on remote AFP share
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
+Thumbs.db
+Desktop.ini
