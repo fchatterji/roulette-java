@@ -1,6 +1,7 @@
 package roulette;
 
 class TransversalePleine extends Mise {
+  // Représente une mise sur une rangée de trois numéros (ex: 1-3)
 
   @Override
   public void setNumerosMises(String annonce) {

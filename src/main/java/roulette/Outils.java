@@ -2,7 +2,9 @@ package roulette;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
 import java.util.stream.IntStream;
 
 public class Outils {
@@ -10,123 +12,98 @@ public class Outils {
    * Comporte quelques fonctions utilitaires pour lire l'input de
    * l'utilisateur et travailler avec des arrays
    */
-  public static String readString() {
-    // retourne un string entré par l'utilisateur,
-    // message d'erreur s'il y a une exception (si l'utilisateur n'a pas
-    // entré un string)
-    while (true) {
-      try {
-        BufferedReader BufferLecture = new BufferedReader(new InputStreamReader(System.in));
-        return BufferLecture.readLine();
-      } catch (IOException e) {
-        System.out.println("Vous devez entrer un texte au bon format.");
-        System.out.print("> ");
-        continue;
-      }
-    }
+
+  // un seul lecteur pour toute la partie: en recréer un à chaque lecture
+  // perdrait les lignes déjà mises en mémoire tampon (entrée redirigée)
+  private static BufferedReader entree = new BufferedReader(new InputStreamReader(System.in));
+
+  private Outils() {}
+
+  static void lireDepuis(InputStream source) {
+    // change la source des entrées de l'utilisateur (utilisé par les tests)
+    entree = new BufferedReader(new InputStreamReader(source));
   }
 
-  static int readInteger() {
-    // retourne un int entré par l'utilisateur
-    // message d'erreur si ce n'est pas un int
-    while (true) {
-      try {
-        BufferedReader BufferLecture = new BufferedReader(new InputStreamReader(System.in));
-        return Integer.parseInt(BufferLecture.readLine());
-      } catch (NumberFormatException | IOException e) {
-        System.out.println("Vous devez entrer un numéro au bon format.");
-        System.out.print("> ");
-        continue;
-      }
-    }
+  public static String readString() {
+    // retourne une ligne entrée par l'utilisateur
+    return lireLigne();
   }
 
   static int readInteger(int[] possibleValues) {
     // retourne un int entré par l'utilisateur
     // message d'erreur si ce n'est pas un int, et si l'int n'est pas dans
-    // la liste des
-    // valeurs possibles entrées en paramètre
-    int result = 0;
-
+    // la liste des valeurs possibles entrées en paramètre
     while (true) {
-      try {
-        BufferedReader BufferLecture = new BufferedReader(new InputStreamReader(System.in));
-        result = Integer.parseInt(BufferLecture.readLine());
-      } catch (NumberFormatException | IOException e) {
-        System.out.println("Vous devez entrer un numéro au bon format.");
-        System.out.print("> ");
+      Integer result = lireEntier();
+      if (result == null) {
         continue;
       }
-
       if (!contains(possibleValues, result)) {
-        System.out.println("Ce numéro n'est pas autorisé.");
-        System.out.print("> ");
+        refuser("Ce numéro n'est pas autorisé.");
         continue;
       }
-
       return result;
     }
   }
 
   static int readPositiveInteger() {
-    // retourne un int entré par l'utilisateur
-    // message d'erreur si ce n'est pas un int, et si l'int n'est pas
-    // positif
-    int result = 0;
-
-    while (true) {
-      try {
-        BufferedReader BufferLecture = new BufferedReader(new InputStreamReader(System.in));
-        result = Integer.parseInt(BufferLecture.readLine());
-      } catch (NumberFormatException | IOException e) {
-        System.out.println("Vous devez entrer un numéro au bon format.");
-        System.out.print("> ");
-        continue;
-      }
-
-      if (!(result > 0)) {
-        System.out.println("Ce numéro n'est pas autorisé.");
-        System.out.print("> ");
-        continue;
-      }
-      return result;
-    }
+    // retourne un int strictement positif entré par l'utilisateur
+    return readPositiveIntegerWithUpperBound(Integer.MAX_VALUE);
   }
 
   static int readPositiveIntegerWithUpperBound(int max) {
     // retourne un int entré par l'utilisateur
     // message d'erreur si ce n'est pas un int, si l'int n'est pas positif,
-    // et si l'int est
-    // supérieur à la valeur max entrée en paramètre
-    int result = 0;
-
+    // et si l'int est supérieur à la valeur max entrée en paramètre
     while (true) {
-      try {
-        BufferedReader BufferLecture = new BufferedReader(new InputStreamReader(System.in));
-        result = Integer.parseInt(BufferLecture.readLine());
-      } catch (NumberFormatException | IOException e) {
-        System.out.println("Vous devez entrer un numéro au bon format.");
-        System.out.print("> ");
+      Integer result = lireEntier();
+      if (result == null) {
         continue;
       }
-
-      if (!(result > 0)) {
-        System.out.println("Ce numéro n'est pas autorisé.");
-        System.out.print("> ");
-        continue;
+      if (result <= 0) {
+        refuser("Ce numéro n'est pas autorisé.");
+      } else if (result > max) {
+        refuser("Le numéro dépasse le montant maximum autorisés.");
+      } else {
+        return result;
       }
-
-      if (result > max) {
-        System.out.println("Le numéro dépasse le montant maximum autorisés.");
-        System.out.print("> ");
-        continue;
-      }
-      return result;
     }
   }
 
   static boolean contains(int[] array, int numero) {
     // vérifie si un array d'int contient un int particulier
     return IntStream.of(array).anyMatch(x -> x == numero);
+  }
+
+  private static Integer lireEntier() {
+    // retourne l'entier entré par l'utilisateur, ou null s'il n'est pas valide
+    try {
+      return Integer.parseInt(lireLigne());
+    } catch (NumberFormatException e) {
+      refuser("Vous devez entrer un numéro au bon format.");
+      return null;
+    }
+  }
+
+  private static String lireLigne() {
+    // lit une ligne; si l'entrée est fermée (fin de fichier, Ctrl+D), la
+    // partie s'arrête proprement au lieu de boucler indéfiniment
+    String ligne;
+    try {
+      ligne = entree.readLine();
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+    if (ligne == null) {
+      System.out.println();
+      System.out.println("La partie est terminée.");
+      System.exit(0);
+    }
+    return ligne;
+  }
+
+  private static void refuser(String message) {
+    System.out.println(message);
+    System.out.print("> ");
   }
 }

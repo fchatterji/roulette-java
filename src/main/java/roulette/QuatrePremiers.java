@@ -1,6 +1,7 @@
 package roulette;
 
 class QuatrePremiers extends Mise {
+  // Représente une mise sur les quatre premiers numéros: 0, 1, 2 et 3
 
   @Override
   public void setNumerosMises(String annonce) {
@@ -15,8 +16,7 @@ class QuatrePremiers extends Mise {
   @Override
   public void setExplication() {
     explication =
-        "Vous allez miser sur les chiffres 0, 1, 2 et 3.\n"
-            + "Appuyez sur une touche pour confirmer.";
+        "Vous allez miser sur les chiffres 0, 1, 2 et 3.\nAppuyez sur Entrée pour confirmer.";
   }
 
   @Override

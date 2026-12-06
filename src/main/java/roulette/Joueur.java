@@ -26,12 +26,10 @@ public class Joueur {
   }
 
   public Mise choisirTypeMise() {
-    int choix;
     int[] choixPossibles = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
-    choix = Outils.readInteger(choixPossibles);
+    int choix = Outils.readInteger(choixPossibles);
 
     Mise mise = null;
-
     switch (choix) {
       case 1:
         mise = new Plein();
@@ -74,32 +72,15 @@ public class Joueur {
   }
 
   public String choisirAnnonce() {
-    String annonce = Outils.readString();
-    return annonce;
+    return Outils.readString();
   }
 
   public boolean veutContinuerDeMiser() {
-    int[] choixPossibles = {1, 2};
-    int choix = Outils.readInteger(choixPossibles);
-    boolean choixBoolean = false;
-
-    switch (choix) {
-      case 1:
-        choixBoolean = true;
-        break;
-      case 2:
-        choixBoolean = false;
-        break;
-      default:
-        break;
-    }
-    return choixBoolean;
+    return Outils.readInteger(new int[] {1, 2}) == 1;
   }
 
   public int choisirMontantMise() {
-    int montantMax = jetons;
-    int montant = Outils.readPositiveIntegerWithUpperBound(montantMax);
-    return montant;
+    return Outils.readPositiveIntegerWithUpperBound(jetons);
   }
 
   public void miser(int montant) {

@@ -1,26 +1,18 @@
 package roulette;
 
+import java.util.random.RandomGenerator;
+
 public class Bille {
-  // Classe qui représente la bille du jeu de la roulette, avec le numéro
-  // gagnant
-  // sur lequel elle s'arrête
-  private int numeroGagnant;
-  private int min;
-  private int max;
+  // Classe qui représente la bille du jeu de la roulette, avec le numéro gagnant
+  // sur lequel elle s'arrête (de 0 à 36)
+  static final int NUMERO_MIN = 0;
+  static final int NUMERO_MAX = 36;
 
-  public Bille(int min, int max) {
-    // instantie une bille avec des bornes maximum et minimum
-    this.min = min;
-    this.max = max;
-    this.numeroGagnant = (int) (Math.random() * ((this.max - this.min) + 1)) + this.min;
-  }
+  private final int numeroGagnant;
 
-  public Bille() {
-    // instantie une bille de roulette avec des bornes maximum et minimum
-    // prédéfinies
-    this.min = 1;
-    this.max = 35;
-    this.numeroGagnant = (int) (Math.random() * ((this.max - this.min) + 1)) + this.min;
+  public Bille(RandomGenerator hasard) {
+    // le hasard est injecté pour que les tests soient déterministes
+    this.numeroGagnant = hasard.nextInt(NUMERO_MIN, NUMERO_MAX + 1);
   }
 
   public int getNumeroGagnant() {

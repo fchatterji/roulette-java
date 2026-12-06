@@ -2,9 +2,8 @@ package roulette;
 
 public abstract class Mise {
   // classe qui représente une mise d'un joueur.
-  // C'est une classe abstraite, en effet certaines parties de la logique
-  // d'une mise
-  // (comme la validation de l'annonce) sont traitées par des classes
+  // C'est une classe abstraite, en effet certaines parties de la logique d'une
+  // mise (comme la validation de l'annonce) sont traitées par des classes
   // concrètes.
 
   protected int[] numeros;
@@ -22,7 +21,7 @@ public abstract class Mise {
     setExplication();
   }
 
-  abstract public void setExplication();
+  public abstract void setExplication();
 
   public String getExplication() {
     return this.explication;
@@ -48,17 +47,16 @@ public abstract class Mise {
     return this.numeros;
   }
 
-  abstract public void setNumerosMises(String annonce);
+  public abstract void setNumerosMises(String annonce);
 
-  abstract public void validerNumerosMises(TableDeJeu tableDeJeu);
+  public abstract void validerNumerosMises(TableDeJeu tableDeJeu);
 
-  abstract public void setMultiplicateur();
+  public abstract void setMultiplicateur();
 
-  abstract public void validerAnnonce(String annonce);
+  public abstract void validerAnnonce(String annonce);
 
   public void estValide(String annonce, TableDeJeu tableDeJeu) {
     // fonction qui valide une annonce du joueur
-
     try {
       validerAnnonce(annonce);
     } catch (IllegalArgumentException e) {
@@ -66,17 +64,12 @@ public abstract class Mise {
       messageErreur = "Annonce au mauvais format";
       return;
     }
-    setNumerosMises(annonce);
 
     try {
+      // setNumerosMises peut échouer sur un nombre trop grand pour un int
+      setNumerosMises(annonce);
       validerNumerosMises(tableDeJeu);
-
-    } catch (IllegalArgumentException e) {
-      estValide = false;
-      messageErreur = "Numéros entrés non conformes";
-      return;
-
-    } catch (IndexOutOfBoundsException e) {
+    } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
       estValide = false;
       messageErreur = "Numéros entrés non conformes";
       return;
@@ -86,9 +79,10 @@ public abstract class Mise {
   }
 
   public int calculerGain(int numeroGagnant) {
-    // calcule les gains d'une mise en fonction du numéro gagnant
+    // calcule ce que rapporte une mise: en cas de victoire, le joueur récupère
+    // sa mise plus le gain (un plein à 10 jetons rapporte 35 x 10 + 10 = 360)
     boolean estGagnant = Outils.contains(numeros, numeroGagnant);
-    return (estGagnant) ? multiplicateurDeGain * montant : 0;
+    return estGagnant ? (multiplicateurDeGain + 1) * montant : 0;
   }
 
   public String getTypeMise() {

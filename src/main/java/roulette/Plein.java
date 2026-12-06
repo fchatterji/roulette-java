@@ -1,6 +1,7 @@
 package roulette;
 
 class Plein extends Mise {
+  // Représente une mise sur un seul numéro, zéro compris
 
   @Override
   public void setNumerosMises(String annonce) {
@@ -14,7 +15,7 @@ class Plein extends Mise {
 
   @Override
   public void setExplication() {
-    explication = "Entrez un seul numéro.";
+    explication = "Entrez un seul numéro, entre 0 et 36.";
   }
 
   @Override
@@ -26,7 +27,7 @@ class Plein extends Mise {
 
   @Override
   public void validerNumerosMises(TableDeJeu tableDeJeu) {
-    if (numeros[0] < 1 || numeros[0] > 36) {
+    if (numeros[0] < Bille.NUMERO_MIN || numeros[0] > Bille.NUMERO_MAX) {
       throw new IllegalArgumentException();
     }
   }

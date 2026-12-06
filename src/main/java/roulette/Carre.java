@@ -30,7 +30,7 @@ class Carre extends Mise {
         "Vous devez entrez deux numéros consécutifs séparés par un tiret, ex: '1-5'.\n"
             + "Pour que les numéros entrés soient conformes, il faut commencer par le numéro le plus bas.\n"
             + "Ainsi, 1-5 est correct, mais 5-1 ne l'est pas.\n\n"
-            + "Par exemple, si le premier numéro est 2, le deuxième peut être 6 ou 4.\n"
+            + "Par exemple, si le premier numéro est 2, le deuxième doit être 6.\n"
             + "Vos quatres numéros doivent être adjacents sur le plateau de jeu, par\n"
             + "exemple, 3-4 n'est pas conforme.";
   }
@@ -57,11 +57,12 @@ class Carre extends Mise {
       throw new IllegalArgumentException();
     }
 
-    // on vérifie que le numéro de fin est bien possible
-    int numeroFinPossible1 = tableDeJeu.getOffsetValue(numeroDebut, -1, 1);
-    int numeroFinPossible2 = tableDeJeu.getOffsetValue(numeroDebut, 1, 1);
+    // le premier numéro est le coin en bas à gauche du carré: le numéro de fin
+    // est donc celui en haut à droite (sinon les numéros calculés par
+    // setNumerosMises ne formeraient pas un carré, ex: 2-4 donnerait 2, 3, 3, 4)
+    int numeroFinPossible = tableDeJeu.getOffsetValue(numeroDebut, -1, 1);
 
-    if (numeroFin != numeroFinPossible1 && numeroFin != numeroFinPossible2) {
+    if (numeroFin != numeroFinPossible) {
       throw new IllegalArgumentException();
     }
   }

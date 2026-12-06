@@ -1,26 +1,12 @@
 package roulette;
 
-import java.util.Arrays;
-
 class Colonne extends Mise {
+  // Représente une mise sur l'une des trois colonnes du tapis
 
   @Override
   public void setNumerosMises(String annonce) {
     int choix = Integer.parseInt(annonce);
-    switch (choix) {
-      case 1:
-        numeros = new int[] {1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34};
-        break;
-      case 2:
-        numeros = new int[] {2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35};
-        break;
-      case 3:
-        numeros = new int[] {3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36};
-        break;
-      default:
-        numeros = new int[] {};
-        break;
-    }
+    numeros = choix >= 1 && choix <= 3 ? TableDeJeu.colonne(choix) : new int[] {};
   }
 
   @Override
@@ -46,7 +32,7 @@ class Colonne extends Mise {
 
   @Override
   public void validerNumerosMises(TableDeJeu tableDeJeu) {
-    if (Arrays.equals(new int[] {}, numeros)) {
+    if (numeros.length == 0) {
       throw new IllegalArgumentException();
     }
   }

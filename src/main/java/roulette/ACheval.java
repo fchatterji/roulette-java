@@ -42,8 +42,6 @@ class ACheval extends Mise {
   @Override
   public void validerNumerosMises(TableDeJeu tableDeJeu) {
     // valide les numéros misés par l'utilisateur
-
-    // récupération des numéros misés
     int numeroDebut = numeros[0];
     int numeroFin = numeros[1];
 
@@ -56,9 +54,8 @@ class ACheval extends Mise {
     }
 
     if (numeroDebut < 34) {
-      // si le premier numéro misé est inférieur à
-      // 34, deux deuxièmes numéros sont possibles: celui en "haut" et
-      // celui à "droite"
+      // si le premier numéro misé est inférieur à 34, deux deuxièmes numéros
+      // sont possibles: celui en "haut" et celui à "droite"
       int numeroFinPossible1 = tableDeJeu.getOffsetValue(numeroDebut, 0, 1);
       int numeroFinPossible2 = tableDeJeu.getOffsetValue(numeroDebut, -1, 0);
 
@@ -66,9 +63,8 @@ class ACheval extends Mise {
         throw new IllegalArgumentException();
       }
     } else {
-      // en revanche, si le premier numéro misé est 35 ou 36, un seul
-      // deuxième
-      // numéro est possible: celui juste "en haut"
+      // en revanche, si le premier numéro misé est 34 ou 35 (dernière colonne),
+      // un seul deuxième numéro est possible: celui juste "en haut"
       int numeroFinPossible1 = tableDeJeu.getOffsetValue(numeroDebut, -1, 0);
 
       if (numeroFin != numeroFinPossible1) {
